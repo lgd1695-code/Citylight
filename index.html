@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Kota Neon: game open world 3D orisinal untuk browser">
+<title>Kota Neon</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css?v=4" onerror="bootError(this.href)">
+<script>function bootError(f){addEventListener('DOMContentLoaded',show);show();function show(){var e=document.getElementById('mTitle');if(e)e.textContent='File gagal dimuat: '+f.split('/').slice(-2).join('/')+'. Pastikan folder css dan src ikut diupload.';var p=document.getElementById('play');if(p)p.disabled=true;}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="rain"></canvas>
+<div id="fps" class="hud"></div>
+<canvas id="map" class="hud" width="150" height="150"></canvas>
+<div id="stat" class="hud"><div id="money">$0</div><div id="stars">☆☆☆☆☆</div><div class="bar"><i id="hp"></i></div><div class="bar" id="cbar"><i id="chp"></i></div><div class="bar" id="fbar"><i id="cfuel"></i></div><div class="bar" id="ebar"><i id="cenergy"></i></div><div class="bar" id="sbar"><i id="cstam"></i></div></div>
+<div id="mission" class="hud"><span id="arrow">▲</span> <span id="mtext"></span></div>
+<div id="speed" class="hud"></div>
+<div id="toast" class="hud"></div>
+<div id="hint" class="hud"></div>
+<div id="tags"></div>
+<button id="jobBtn" aria-label="Daftar pekerjaan">💼 Kerja</button>
+<div id="work"><button id="wClose" aria-label="Tutup (X)">✕</button><h3 id="wTitle"></h3><p id="wText"></p><div id="wBody"></div><p id="wMsg"></p></div>
+<div class="touch">
+<div id="zone"></div>
+<div id="joy"><div id="knob"></div></div>
+<button class="tb" id="bGas">GAS</button><button class="tb" id="bBrake">REM /<br>MUNDUR</button><button class="tb" id="bDrift">DRIFT</button><button class="tb" id="bUse">NAIK /<br>TURUN</button><button class="tb" id="bPause">❚❚</button><button class="tb" id="bHorn">📢</button><button class="tb" id="bJump">LOMPAT</button><button class="tb" id="bRun">LARI</button><button class="tb" id="bCam" aria-label="Luruskan kamera">◎</button>
+</div>
+<div id="house"><div class="panel">
+<h2 class="big">RUMAHMU</h2><p id="hInfo"></p><p id="hMsg"></p>
+<button id="hSave">Simpan Game</button><br>
+<button class="alt" id="hDay">Tidur sampai Pagi</button><button class="alt" id="hNight">Tidur sampai Malam</button><br>
+<button class="alt" id="hExport">Ekspor Simpanan</button><button class="alt" id="hImport">Impor Simpanan</button><br>
+<button id="hClose">Keluar Rumah</button><input type="file" id="hFile" accept=".json,application/json" hidden>
+</div></div>
+<div id="career"><div class="panel"><h2 class="big">PEKERJAAN</h2><p id="cEnergy"></p><div id="jobList"></div>
+<button id="cClose">Tutup</button><button class="alt" id="cCancel">Batalkan Shift</button></div></div>
+<div id="menu"><div id="box">
+<h1>KOTA NEON</h1>
+<div id="main">
+<p id="mTitle">Simulasi kehidupan kota 3D. Masuk gedung, ambil shift kerja, naikkan jabatan.</p>
+<p id="help"></p><p>Minimap: <b style="color:#35d8ff">■ Rumah (simpan)</b> · <b style="color:#ff8a1f">■ SPBU</b> · <b style="color:#2fe09a">● Bengkel</b></p>
+<button id="play">MULAI</button><br>
+<button class="alt" id="openSettings">⚙ Pengaturan</button><button class="alt" id="full">Layar Penuh</button>
+<p id="device"></p>
+</div>
+<div id="settingsPage">
+<div id="settings"></div>
+<button id="back">Selesai</button><button class="alt" id="defaults">Reset Pengaturan</button><button class="alt" id="reset">Hapus Simpanan</button>
+</div>
+</div></div>
+<noscript>Aktifkan JavaScript untuk memainkan Kota Neon.</noscript>
+<script src="src/engine/core.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/engine/shaders.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/engine/geometry.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/world/world.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/world/models.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/jobs/data.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/world/interiors.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/game/state.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/game/traffic.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/game/gameplay.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/engine/matrix.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/game/player.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/engine/camera.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/jobs/shift.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/jobs/actions.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/game/house.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/game/mechanics.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/engine/render.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/jobs/view.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/ui/hud.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/engine/audio.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/ui/ui.js?v=4" onerror="bootError(this.src)"></script>
+<script src="src/main.js?v=4" onerror="bootError(this.src)"></script>
+</body>
+</html>
